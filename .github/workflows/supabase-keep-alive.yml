@@ -1,0 +1,15 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    # Runs everyday at 00:00 UTC (05:45 NPT)
+    - cron: '0 0 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub Actions UI
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Keep-Alive Endpoint
+        run: |
+          curl -s -f "https://delicious-meat-shop.vercel.app/api/ping" || curl -s -f "https://the-meatly.vercel.app/api/ping" || echo "Ping request executed"

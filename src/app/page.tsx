@@ -238,13 +238,7 @@ function HomeContent() {
     }
   };
 
-  useEffect(() => {
-    fetch("/api/categories")
-      .then(res => res.json())
-      .then(data => {
-        if (Array.isArray(data)) setCategories(data);
-      });
-  }, []);
+  // Categories fetched together with products below (parallel)
 
   // New QR flow states
   const [showQR, setShowQR] = useState(false);
@@ -259,13 +253,16 @@ function HomeContent() {
   const heroBg = "/hero-bg.png";
 
   useEffect(() => {
-    fetch('/api/products')
-      .then(res => res.json())
-      .then(data => {
-        const publicProducts = Array.isArray(data) ? data.filter(p => !p.description?.includes('[HIDDEN]')) : [];
-        setProducts(publicProducts);
-        setLoading(false);
-      });
+    // Fetch products & categories in parallel to reduce load time
+    Promise.all([
+      fetch('/api/products').then(res => res.json()),
+      fetch('/api/categories').then(res => res.json()),
+    ]).then(([productData, categoryData]) => {
+      const publicProducts = Array.isArray(productData) ? productData.filter((p: any) => !p.description?.includes('[HIDDEN]')) : [];
+      setProducts(publicProducts);
+      if (Array.isArray(categoryData)) setCategories(categoryData);
+      setLoading(false);
+    });
 
     // Load cart from localStorage
     const savedCart = localStorage.getItem('lyka_cart');
