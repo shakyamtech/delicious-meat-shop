@@ -7,6 +7,7 @@ import "./globals.css";
 
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://themeatly.com"),
   title: "The Meatly | Fresh Cold Store",
   description: "Premium Quality Meat and Cold Store Manager. Fresh chicken, mutton, buff, and pork delivered to your doorstep.",
   keywords: "The Meatly, meat, cold store, chicken, mutton, buff, pork, fresh meat, online shopping Nepal",
